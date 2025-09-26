@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts Hub — Checkpoint 1 of 1</title>
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --muted:#9aa0a6;
+    --button-bg: linear-gradient(90deg,#2b0a0f,#3b0f14);
+  }
+  body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#eee;}
+  .wrap{max-width:820px;margin:40px auto;padding:24px;text-align:center;}
+  .logo{width:50px;height:50px;border-radius:50%;background:#000;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+  .logo img{width:32px;height:32px;}
+  h2{font-size:36px;margin:16px 0;}
+  .gradient{font-size:22px;font-weight:700;margin-bottom:12px;background:linear-gradient(90deg,#ffd166,#ff6b6b);-webkit-background-clip:text;color:transparent;}
+  p.lead{color:var(--muted);line-height:1.6;font-size:16px;margin-bottom:20px;}
+  .continue-btn{margin-top:16px;padding:18px;border-radius:14px;border:none;font-size:18px;font-weight:600;background:var(--button-bg);color:#fff;cursor:not-allowed;opacity:0.5;width:100%;max-width:300px;}
+  .continue-btn.enabled{cursor:pointer;opacity:1;}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;}
+</style>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="Scripts Hub Logo">
+  </div>
+  <h2>Scripts Hub</h2>
+  <div class="gradient">Checkpoint 1 of 1</div>
+  <p class="lead">You're at Checkpoint 1 of 1. Complete the CAPTCHA and hit the continue button to proceed.</p>
+
+  <div class="g-recaptcha" data-sitekey="6Lfnz9UrAAAAAGI6QX5B_kzSZS-uNTu3W1OsSlmf" data-callback="captchaResolved"></div>
+  <button id="continueBtn" class="continue-btn" disabled>Continue →</button>
+
+  <footer>© Scripts Hub — Contact for support</footer>
+</div>
+
+<script>
+const continueBtn = document.getElementById('continueBtn');
+
+function captchaResolved(token){
+  fetch('/verify-captcha', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ token })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      continueBtn.disabled = false;
+      continueBtn.classList.add('enabled');
+    } else {
+      alert('CAPTCHA verification failed. Try again.');
+      grecaptcha.reset();
+    }
+  })
+  .catch(err => { console.error(err); grecaptcha.reset(); });
+}
+
+continueBtn.addEventListener('click', () => {
+  if(!continueBtn.disabled){
+    window.open('https://www.roblox.com/share?code=5b54e5b7a73d1545ac4cb219d4e2e711&type=Server', '_blank');
+  }
+});
+</script>
+</body>
+</html>
